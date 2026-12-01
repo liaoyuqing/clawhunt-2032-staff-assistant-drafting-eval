@@ -1,7 +1,7 @@
 命令: python.exe -m staff_eval.runner --mock echo
 说明: eval-run（echo mock）
 工作目录: 仓库根目录
-开始时间: 2026-12-01 10:21:49
+开始时间: 2026-12-01 10:38:45
 eval-run 报告 · suite=staff_assistant.drafting
 mock 模式: echo
 说明: mock 模式下判定结果不代表模型能力，仅用于验证评测流水线与判定规则可跑通。
@@ -43,4 +43,4 @@ T08                      chat_action_item FAIL   1        present_forbidden 企�
 报告已写入: E:\AI接单\Clawhunt-2\delivery\work\2032\repo\docs\checks\eval-run-report.json
 
 退出码: 0
-耗时: 0.24 秒
+耗时: 0.22 秒
