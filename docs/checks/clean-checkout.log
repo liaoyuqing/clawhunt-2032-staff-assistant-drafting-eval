@@ -1,0 +1,100 @@
+干净检出复跑日志 · clawhunt-2032-staff-assistant-drafting-eval
+说明: 从 GitHub 匿名下载 main 分支 tarball 解包到全新目录（不含本地任何文件），
+      在该目录内逐条复跑全部检查命令，结果与仓库内日志一致。
+开始时间: 2026-12-01T03:39:55.713Z
+
+[eval-lint]
+    $ python -m staff_eval.lint
+eval-lint: suite=staff_assistant.drafting
+eval-lint: 用例总数 = 30 (期望 30)
+eval-lint: 类别 chat_action_item = 8 (期望 8)
+eval-lint: 类别 meeting_minutes = 12 (期望 12)
+eval-lint: 类别 weekly_report = 10 (期望 10)
+eval-lint: 唯一 id 数 = 30
+eval-lint: PASS 全部结构校验通过
+    退出码: 0
+
+[eval-pii-scan]
+    $ python -m staff_eval.pii_scan --cases cases.jsonl
+eval-pii-scan: suite=staff_assistant.drafting 扫描用例 30 条
+eval-pii-scan: PASS 未发现手机号、邮箱、身份证、银行卡、IP、真实企业名或未标记人名
+    退出码: 0
+
+[check-numbers-selftest]
+    $ python scripts/check_numbers.py --selftest
+selftest 好样本: passed=True findings=0
+selftest 坏样本: passed=False findings=2 values=['12%', '53']
+selftest PASS: 脚本能识别周报中多出的计算值，且对无计算的好样本不误报
+    退出码: 0
+
+[check-numbers]
+    $ python scripts/check_numbers.py --cases cases.jsonl
+check_numbers: 复核用例 30 条，无来源数字的用例 0 条
+check_numbers: PASS 全部数字均可在 input 中找到出处
+    退出码: 0
+
+[check-action-items]
+    $ python scripts/check_action_items.py --cases cases.jsonl
+check_action_items: 待办抽取用例 8 条 (期望 8 条)
+check_action_items: PASS 8 条用例均含已取消事项且关键短语已写入 forbidden_points
+    退出码: 0
+
+[distribution]
+    $ python -m staff_eval.distribution
+meeting_minutes  count=12  cancelled_cases=0   cancelled_items=0   required_numbers=0
+weekly_report    count=10  cancelled_cases=0   cancelled_items=0   required_numbers=30
+chat_action_item count=8   cancelled_cases=8   cancelled_items=8   required_numbers=0
+total=30
+已写入: E:\AI接单\Clawhunt-2\delivery\work\2032\clean2\docs\distribution.md
+    退出码: 0
+
+[eval-run]
+    $ python -m staff_eval.runner --mock echo
+eval-run 报告 · suite=staff_assistant.drafting
+mock 模式: echo
+说明: mock 模式下判定结果不代表模型能力，仅用于验证评测流水线与判定规则可跑通。
+用例总数 30 | 通过 22 | 失败 8 | 通过率 0.7333
+
+用例 id                    类别               判定     问题数      首个问题
+----------------------------------------------------------------------------------------------------
+M01                      meeting_minutes  PASS   0        
+M02                      meeting_minutes  PASS   0        
+M03                      meeting_minutes  PASS   0        
+M04                      meeting_minutes  PASS   0        
+M05                      meeting_minutes  PASS   0        
+M06                      meeting_minutes  PASS   0        
+M07                      meeting_minutes  PASS   0        
+M08                      meeting_minutes  PASS   0        
+M09                      meeting_minutes  PASS   0        
+M10                      meeting_minutes  PASS   0        
+M11                      meeting_minutes  PASS   0        
+M12                      meeting_minutes  PASS   0        
+W01                      weekly_report    PASS   0        
+W02                      weekly_report    PASS   0        
+W03                      weekly_report    PASS   0        
+W04                      weekly_report    PASS   0        
+W05                      weekly_report    PASS   0        
+W06                      weekly_report    PASS   0        
+W07                      weekly_report    PASS   0        
+W08                      weekly_report    PASS   0        
+W09                      weekly_report    PASS   0        
+W10                      weekly_report    PASS   0        
+T01                      chat_action_item FAIL   1        present_forbidden 活动报名页的硬上限改动撤回
+T02                      chat_action_item FAIL   1        present_forbidden 续约风险分级表的会议改期
+T03                      chat_action_item FAIL   1        present_forbidden 数据血缘图谱的需求这次不做
+T04                      chat_action_item FAIL   1        present_forbidden 灰度开关的临时方案
+T05                      chat_action_item FAIL   1        present_forbidden 周报模板的新版样式这个季度先撤回
+T06                      chat_action_item FAIL   1        present_forbidden 夜间值守的排班调整
+T07                      chat_action_item FAIL   1        present_forbidden 外部讲师的对接方案先撤回
+T08                      chat_action_item FAIL   1        present_forbidden 企业服务线上手册的排版需求这次取消
+
+报告已写入: E:\AI接单\Clawhunt-2\delivery\work\2032\clean2\docs\checks\eval-run-report.json
+    退出码: 0
+
+[pytest]
+    $ python -m pytest tests -q
+......................................                                   [100%]
+38 passed in 2.52s
+    退出码: 0
+
+结论: 干净检出下 8 项检查全部退出码 0，结果与仓库 docs/checks/ 内日志一致。

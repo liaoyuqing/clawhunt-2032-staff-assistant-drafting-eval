@@ -202,6 +202,7 @@ python -m staff_eval.runner --mock echo
 | `pytest.log` | pytest 全量输出 |
 | `ac-states.log` | 逐条 AC 的状态、期望值、实测值、证据文件对照表 |
 | `anonymous-readability.log` | 仓库匿名可读实测（首页 200、codeload tarball 200、远端与本地文件逐一比对） |
+| `clean-checkout.log` | 从远端匿名下载解包到全新目录后复跑全部 8 项检查的日志 |
 
 ---
 
