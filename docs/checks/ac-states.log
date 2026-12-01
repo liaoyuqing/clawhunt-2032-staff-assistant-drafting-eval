@@ -26,3 +26,6 @@ AC4 | JSON 报告文件 | 存在 | docs/checks/eval-run-report.json | docs/check
 AC4 | 报告标注 mock 限制 | 是 | 是 | docs/checks/eval-run.log
 全局 | pytest 用例总数 | 全部通过 | 38 passed | docs/checks/pytest.log
 全局 | 分布统计合计用例数 | 30 | 30 | docs/checks/distribution.log
+全局 | 仓库匿名可读（首页 HTTP 状态） | 200 | 200 | docs/checks/anonymous-readability.log
+全局 | 仓库匿名可读（codeload tarball 字节） | 大于 0 | 45009 | docs/checks/anonymous-readability.log
+全局 | 远端 main 与本地 HEAD 一致 | 一致 | 一致 | docs/checks/anonymous-readability.log

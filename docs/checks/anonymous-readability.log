@@ -1,0 +1,23 @@
+匿名可读实测 · clawhunt-2032-staff-assistant-drafting-eval
+说明: 不带任何认证信息访问公开仓库，证明仓库 public 且匿名可读
+开始时间: 2026-12-01T02:25:19.188Z
+
+[1] 仓库首页
+    $ curl -sS -L -o NUL -w "HTTP %{http_code} ..." https://github.com/liaoyuqing/clawhunt-2032-staff-assistant-drafting-eval
+    HTTP 200  下载字节 282765  最终地址 https://github.com/liaoyuqing/clawhunt-2032-staff-assistant-drafting-eval
+
+[2] codeload 源码 tarball
+    $ curl -sS -L -o NUL -w "HTTP %{http_code} ..." https://codeload.github.com/liaoyuqing/clawhunt-2032-staff-assistant-drafting-eval/tar.gz/refs/heads/main
+    HTTP 200  下载字节 45009
+
+[3] 解包后文件清单与本地一致性
+    远端文件数: 34
+    本地文件数: 34
+    逐文件 sha256 比对: 34/34 一致，0 处不一致
+    远端 main commit: 571081f0ffe296070eb9e5d3f3ccc9b2c85e5ae6
+
+[4] 远端 main 分支指针（git ls-remote，匿名）
+    $ git ls-remote https://github.com/liaoyuqing/clawhunt-2032-staff-assistant-drafting-eval.git refs/heads/main
+    571081f0ffe296070eb9e5d3f3ccc9b2c85e5ae6	refs/heads/main
+
+结论: 仓库为 public 且匿名可读（首页 200、codeload tarball 200 且内容非空），远端 main 与本地 HEAD 同 commit。
