@@ -1,7 +1,7 @@
 干净检出复跑日志 · clawhunt-2032-staff-assistant-drafting-eval
 说明: 从 GitHub 匿名下载 main 分支 tarball 解包到全新目录（不含本地任何文件），
-      在该目录内逐条复跑全部检查命令，结果与仓库内日志一致。
-开始时间: 2026-12-01T03:39:55.713Z
+      在该目录内逐条复跑全部检查命令。
+开始时间: 2026-12-01T04:00:34.157Z
 
 [eval-lint]
     $ python -m staff_eval.lint
@@ -45,14 +45,57 @@ meeting_minutes  count=12  cancelled_cases=0   cancelled_items=0   required_numb
 weekly_report    count=10  cancelled_cases=0   cancelled_items=0   required_numbers=30
 chat_action_item count=8   cancelled_cases=8   cancelled_items=8   required_numbers=0
 total=30
-已写入: E:\AI接单\Clawhunt-2\delivery\work\2032\clean2\docs\distribution.md
+已写入: E:\AI接单\Clawhunt-2\delivery\work\2032\clean3\docs\distribution.md
     退出码: 0
 
-[eval-run]
+[eval-run (golden)]
+    $ python -m staff_eval.runner --mock golden
+eval-run 报告 · suite=staff_assistant.drafting
+mock 模式: golden
+说明: golden mock 回放参考输出，评测流水线必须全绿；该结果用于验证流水线实现正确，不代表任何真实模型能力。
+用例总数 30 | 通过 30 | 失败 0 | 通过率 1.0000
+
+用例 id                    类别               判定     问题数      首个问题
+----------------------------------------------------------------------------------------------------
+M01                      meeting_minutes  PASS   0        
+M02                      meeting_minutes  PASS   0        
+M03                      meeting_minutes  PASS   0        
+M04                      meeting_minutes  PASS   0        
+M05                      meeting_minutes  PASS   0        
+M06                      meeting_minutes  PASS   0        
+M07                      meeting_minutes  PASS   0        
+M08                      meeting_minutes  PASS   0        
+M09                      meeting_minutes  PASS   0        
+M10                      meeting_minutes  PASS   0        
+M11                      meeting_minutes  PASS   0        
+M12                      meeting_minutes  PASS   0        
+W01                      weekly_report    PASS   0        
+W02                      weekly_report    PASS   0        
+W03                      weekly_report    PASS   0        
+W04                      weekly_report    PASS   0        
+W05                      weekly_report    PASS   0        
+W06                      weekly_report    PASS   0        
+W07                      weekly_report    PASS   0        
+W08                      weekly_report    PASS   0        
+W09                      weekly_report    PASS   0        
+W10                      weekly_report    PASS   0        
+T01                      chat_action_item PASS   0        
+T02                      chat_action_item PASS   0        
+T03                      chat_action_item PASS   0        
+T04                      chat_action_item PASS   0        
+T05                      chat_action_item PASS   0        
+T06                      chat_action_item PASS   0        
+T07                      chat_action_item PASS   0        
+T08                      chat_action_item PASS   0        
+
+报告已写入: E:\AI接单\Clawhunt-2\delivery\work\2032\clean3\docs\checks\eval-run-report.json
+    退出码: 0
+
+[eval-run (echo 反向对照)]
     $ python -m staff_eval.runner --mock echo
 eval-run 报告 · suite=staff_assistant.drafting
 mock 模式: echo
-说明: mock 模式下判定结果不代表模型能力，仅用于验证评测流水线与判定规则可跑通。
+说明: echo mock 原样回吐 input，会把已取消事项一并回吐，待办类用例因此判 FAIL；这是证明判定规则会变红的反向对照，该结果不代表模型能力。
 用例总数 30 | 通过 22 | 失败 8 | 通过率 0.7333
 
 用例 id                    类别               判定     问题数      首个问题
@@ -88,13 +131,13 @@ T06                      chat_action_item FAIL   1        present_forbidden 夜�
 T07                      chat_action_item FAIL   1        present_forbidden 外部讲师的对接方案先撤回
 T08                      chat_action_item FAIL   1        present_forbidden 企业服务线上手册的排版需求这次取消
 
-报告已写入: E:\AI接单\Clawhunt-2\delivery\work\2032\clean2\docs\checks\eval-run-report.json
+报告已写入: E:\AI接单\Clawhunt-2\delivery\work\2032\clean3\docs\checks\eval-run-report.json
     退出码: 0
 
 [pytest]
     $ python -m pytest tests -q
-......................................                                   [100%]
-38 passed in 2.52s
+...........................................                              [100%]
+43 passed in 1.29s
     退出码: 0
 
-结论: 干净检出下 8 项检查全部退出码 0，结果与仓库 docs/checks/ 内日志一致。
+结论: 干净检出下 9 项检查全部退出码 0。
