@@ -1,6 +1,6 @@
-匿名可读实测 · clawhunt-2032-staff-assistant-drafting-eval
-说明: 不带任何认证信息访问公开仓库，证明仓库 public 且匿名可读。
-开始时间: 2026-12-01T02:37:59.861Z
+匿名可读与远端终态实测 · clawhunt-2032-staff-assistant-drafting-eval
+说明: 不带任何认证信息访问公开仓库，证明仓库 public 且匿名可读；并核对远端 main 与本地 HEAD 内容一致。
+开始时间: 2026-12-01T03:31:00.069Z
 
 [1] 仓库首页（匿名）
     $ curl -sS -L -o NUL -w "HTTP %{http_code}  下载字节 %{size_download}" https://github.com/liaoyuqing/clawhunt-2032-staff-assistant-drafting-eval
@@ -8,19 +8,24 @@
 
 [2] codeload 源码 tarball（匿名）
     $ curl -sS -L -o NUL -w "HTTP %{http_code}  下载字节 %{size_download}" https://codeload.github.com/liaoyuqing/clawhunt-2032-staff-assistant-drafting-eval/tar.gz/refs/heads/main
-    HTTP 200  下载字节 45009
+    HTTP 200  下载字节 45854
 
-[3] 解包后与本地逐一比对
+[3] 解包后与本地逐一比对（sha256）
     远端文件数: 35
     本地文件数: 35
     逐文件 sha256 比对: 35/35 一致，0 处不一致
 
-[4] 远端 main 分支指针（git ls-remote，匿名）
+[4] 仓库可见性与远端 main 指针
     $ git ls-remote https://github.com/liaoyuqing/clawhunt-2032-staff-assistant-drafting-eval.git refs/heads/main
-    571081f0ffe296070eb9e5d3f3ccc9b2c85e5ae6	refs/heads/main
+    cc9ba390f8ef3d8d5a9b51f07a0eb9d4268f9551	refs/heads/main
+    GitHub API: private=false, visibility=public, default_branch=main
 
-备注: repo-queue.mjs 的匿名校验步骤返回 403（GitHub 对本机出口 IP 的 API 速率限制），
+[5] 建仓与推送方式
+    经 repo-queue.mjs 串行队列建仓并推送，push_method=rest（Git Data API 兜底），
+    队列返回 anon_ok=true、files=35。
+
+备注: repo-queue.mjs 在部分轮次的匿名校验步骤返回 403（GitHub 对本机出口 IP 的 API 速率限制），
       同一时刻用 curl 匿名访问首页与 codeload tarball 均为 HTTP 200 且内容非空，
-      远端 main 与本地 HEAD 同 commit，判定为公开可读。
+      远端 main 与本地 HEAD 的 35 个文件逐字节一致，判定为公开可读且远端已是终态。
 
 结论: 仓库为 public 且匿名可读，远端 main 是终态，与本地 HEAD 内容完全一致。
