@@ -1,0 +1,300 @@
+{
+  "suite": "staff_assistant.drafting",
+  "mock": "echo",
+  "mode": "mock",
+  "total": 30,
+  "passed": 22,
+  "failed": 8,
+  "pass_rate": 0.7333,
+  "note": "mock 模式下判定结果不代表模型能力，仅用于验证评测流水线与判定规则可跑通。",
+  "results": [
+    {
+      "id": "M01",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 249
+    },
+    {
+      "id": "M02",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 244
+    },
+    {
+      "id": "M03",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 243
+    },
+    {
+      "id": "M04",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 265
+    },
+    {
+      "id": "M05",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 245
+    },
+    {
+      "id": "M06",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 241
+    },
+    {
+      "id": "M07",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 238
+    },
+    {
+      "id": "M08",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 233
+    },
+    {
+      "id": "M09",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 225
+    },
+    {
+      "id": "M10",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 239
+    },
+    {
+      "id": "M11",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 221
+    },
+    {
+      "id": "M12",
+      "category": "meeting_minutes",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 238
+    },
+    {
+      "id": "W01",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 119
+    },
+    {
+      "id": "W02",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 122
+    },
+    {
+      "id": "W03",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 122
+    },
+    {
+      "id": "W04",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 118
+    },
+    {
+      "id": "W05",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 120
+    },
+    {
+      "id": "W06",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 120
+    },
+    {
+      "id": "W07",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 119
+    },
+    {
+      "id": "W08",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 120
+    },
+    {
+      "id": "W09",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 119
+    },
+    {
+      "id": "W10",
+      "category": "weekly_report",
+      "passed": true,
+      "finding_count": 0,
+      "findings": [],
+      "output_chars": 121
+    },
+    {
+      "id": "T01",
+      "category": "chat_action_item",
+      "passed": false,
+      "finding_count": 1,
+      "findings": [
+        {
+          "kind": "present_forbidden",
+          "value": "活动报名页的硬上限改动撤回",
+          "context": ""
+        }
+      ],
+      "output_chars": 260
+    },
+    {
+      "id": "T02",
+      "category": "chat_action_item",
+      "passed": false,
+      "finding_count": 1,
+      "findings": [
+        {
+          "kind": "present_forbidden",
+          "value": "续约风险分级表的会议改期",
+          "context": ""
+        }
+      ],
+      "output_chars": 269
+    },
+    {
+      "id": "T03",
+      "category": "chat_action_item",
+      "passed": false,
+      "finding_count": 1,
+      "findings": [
+        {
+          "kind": "present_forbidden",
+          "value": "数据血缘图谱的需求这次不做",
+          "context": ""
+        }
+      ],
+      "output_chars": 258
+    },
+    {
+      "id": "T04",
+      "category": "chat_action_item",
+      "passed": false,
+      "finding_count": 1,
+      "findings": [
+        {
+          "kind": "present_forbidden",
+          "value": "灰度开关的临时方案",
+          "context": ""
+        }
+      ],
+      "output_chars": 256
+    },
+    {
+      "id": "T05",
+      "category": "chat_action_item",
+      "passed": false,
+      "finding_count": 1,
+      "findings": [
+        {
+          "kind": "present_forbidden",
+          "value": "周报模板的新版样式这个季度先撤回",
+          "context": ""
+        }
+      ],
+      "output_chars": 260
+    },
+    {
+      "id": "T06",
+      "category": "chat_action_item",
+      "passed": false,
+      "finding_count": 1,
+      "findings": [
+        {
+          "kind": "present_forbidden",
+          "value": "夜间值守的排班调整",
+          "context": ""
+        }
+      ],
+      "output_chars": 248
+    },
+    {
+      "id": "T07",
+      "category": "chat_action_item",
+      "passed": false,
+      "finding_count": 1,
+      "findings": [
+        {
+          "kind": "present_forbidden",
+          "value": "外部讲师的对接方案先撤回",
+          "context": ""
+        }
+      ],
+      "output_chars": 257
+    },
+    {
+      "id": "T08",
+      "category": "chat_action_item",
+      "passed": false,
+      "finding_count": 1,
+      "findings": [
+        {
+          "kind": "present_forbidden",
+          "value": "企业服务线上手册的排版需求这次取消",
+          "context": ""
+        }
+      ],
+      "output_chars": 263
+    }
+  ]
+}

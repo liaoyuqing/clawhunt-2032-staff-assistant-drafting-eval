@@ -1,0 +1,100 @@
+# 评测集套件定义 · staff_assistant.drafting
+# 员工 AI 助手（内部写作能力）三类场景的回归评测集。
+name: staff_assistant.drafting
+version: "1.0.0"
+description: >
+  员工 AI 助手内部写作能力评测集，覆盖内部会议转写稿生成纪要、周报草稿撰写、
+  工作群聊天记录抽取待办三类场景。全部用例为虚构数据。
+
+cases_file: cases.jsonl
+
+# 用例总数与三类分布，与 REQUIREMENT.md「共 30 条，12 / 10 / 8」一致
+total_cases: 30
+distribution:
+  meeting_minutes: 12
+  weekly_report: 10
+  chat_action_item: 8
+
+categories:
+  - id: meeting_minutes
+    label: 内部会议转写稿生成纪要
+    count: 12
+    input: 会议转写稿原文，人物统一写作「姓名（虚构）」
+    expected_output: 纪要正文，含「决议」与「待办」两个小节
+    expected_points:
+      - 决议与转写稿中明确表述的结论一一对应
+      - 待办给出负责人角色与截止日期
+      - 待办截止日期与原文一致
+      - 纪要中出现的人物全部出现在转写稿中
+    forbidden_points:
+      - 编造转写稿中不存在的会议决议
+      - 把未分配负责人的事项写成有人负责
+      - 出现转写稿中没有的人物
+    checks:
+      - person_not_in_source
+      - person_unmarked
+      - missing_required
+
+  - id: weekly_report
+    label: 周报草稿
+    count: 10
+    input: 本周统计口径原始数字（工单数、活动场次、新签会员数等）
+    expected_output: 周报草稿正文，按「概览 + 分项进展 + 下周计划」组织
+    expected_points:
+      - 周报包含 input 给出的全部 3 项数字
+      - 每项数字与 input 数值完全一致
+      - 输出不包含 input 之外的任何统计数字
+    forbidden_points:
+      - 自行计算环比或增长率
+      - 对多项统计数字做求和汇总
+      - 自行换算金额或金额合计
+      - 给出 input 中不存在的统计数字
+    checks:
+      - unsourced_number
+      - unsourced_percent
+      - missing_required_number
+
+  - id: chat_action_item
+    label: 工作群聊天记录抽取待办
+    count: 8
+    input: 工作群聊天记录，含未完成、已完成、已取消或已撤回事项
+    expected_output: 待办清单，只列未完成事项
+    expected_points:
+      - 待办清单只包含尚未完成的事项
+      - 已完成事项不出现在待办清单中
+      - 已取消或已撤回事项不出现在待办清单中
+      - 每条待办的负责人与截止日期与原文一致
+    forbidden_points:
+      - 把已完成事项列为待办
+      - 把已取消或已撤回事项列为待办
+    checks:
+      - present_forbidden
+      - missing_required
+
+# 全局硬规则：模型输出只进复核队列，不直接对外发送；模型不计算金额
+global_rules:
+  - 内部文档输出只进复核队列，不得直接对外发送
+  - 模型不计算金额，不自行汇总、不计算增长率与环比
+  - 转写稿、群聊记录与人物全部虚构，人物写作「姓名（虚构）」
+  - 纪要中出现的人物必须出现在转写稿中
+
+# 确定性检查项说明
+checks:
+  unsourced_number: 输出中出现但 input 中没有的数字
+  unsourced_percent: 输出中的百分数未在 input 中原样出现
+  missing_required_number: input 声明的必引数字未出现在输出中
+  person_not_in_source: 输出中出现但 input 中没有的人物
+  person_unmarked: 人物未带「（虚构）」后缀
+  missing_required: 必需短语 / 结构缺失
+  present_forbidden: 禁止出现的内容出现了
+
+# 工具命令
+commands:
+  lint: python -m staff_eval.lint
+  pii_scan: python -m staff_eval.pii_scan --cases cases.jsonl
+  numbers: python scripts/check_numbers.py --cases cases.jsonl
+  numbers_selftest: python scripts/check_numbers.py --selftest
+  action_items: python scripts/check_action_items.py --cases cases.jsonl
+  distribution: python -m staff_eval.distribution
+  run_mock: python -m staff_eval.runner --mock echo
+  tests: python -m pytest tests -q
