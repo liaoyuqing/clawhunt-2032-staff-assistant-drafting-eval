@@ -12,20 +12,25 @@ AC1 | eval-pii-scan 命中数 | 0 | 0 | docs/checks/eval-pii-scan.log
 AC2 | 数字来源脚本坏样本报出值 | 12 与 53 | 12% 与 53 | docs/checks/check-numbers-selftest.log
 AC2 | 数字来源脚本好样本告警数 | 0 | 0 | docs/checks/check-numbers-selftest.log
 AC2 | 全量参考输出无来源数字的用例数 | 0 | 0 | docs/checks/check-numbers.log
-AC2 | 数字来源相关单元测试条数 | 全部通过 | 11 passed | docs/checks/pytest.log
+AC2 | 破折号开头的自造数字被报出 | 是 | 是 | docs/checks/pytest.log
+AC2 | 行首序号豁免范围收窄后的回归 | 通过 | 通过 | docs/checks/pytest.log
+AC2 | 数字来源相关单元测试条数 | 全部通过 | 14 passed | docs/checks/pytest.log
 AC3 | 待办抽取用例总数 | 8 | 8 | docs/checks/check-action-items.log
 AC3 | 含已取消事项的待办用例数 | 8 | 8 | docs/checks/check-action-items.log
 AC3 | 已取消关键短语未写入 forbidden_points 的条数 | 0 | 0 | docs/checks/check-action-items.log
 AC3 | 未在 input 出现却写成 forbidden 的条数 | 0 | 0 | docs/checks/check-action-items.log
 AC3 | 待办检查脚本退出码 | 0 | 0 | docs/checks/check-action-items.log
-AC4 | eval-run 执行用例数 | 30 | 30 | docs/checks/eval-run.log
-AC4 | eval-run 通过数 | 报告如实记录 | 22 | docs/checks/eval-run.log
-AC4 | eval-run 失败数 | 报告如实记录 | 8 | docs/checks/eval-run.log
-AC4 | eval-run 退出码 | 0 | 0 | docs/checks/eval-run.log
+AC4 | eval-run（golden mock）执行用例数 | 30 | 30 | docs/checks/eval-run.log
+AC4 | eval-run（golden mock）通过数 | 30 | 30 | docs/checks/eval-run.log
+AC4 | eval-run（golden mock）失败数 | 0 | 0 | docs/checks/eval-run.log
+AC4 | eval-run（golden mock）退出码 | 0 | 0 | docs/checks/eval-run.log
+AC4 | eval-run（echo mock 反向对照）失败数 | 8 | 8 | docs/checks/eval-run-echo-control.log
+AC4 | eval-run（echo mock 反向对照）退出码 | 0 | 0 | docs/checks/eval-run-echo-control.log
 AC4 | JSON 报告文件 | 存在 | docs/checks/eval-run-report.json | docs/checks/eval-run-report.json
 AC4 | 报告标注 mock 限制 | 是 | 是 | docs/checks/eval-run.log
-全局 | pytest 用例总数 | 全部通过 | 38 passed | docs/checks/pytest.log
+全局 | pytest 用例总数 | 全部通过 | 43 passed | docs/checks/pytest.log
 全局 | 分布统计合计用例数 | 30 | 30 | docs/checks/distribution.log
+全局 | 干净检出复跑检查项数 | 全部退出码 0 | 全部退出码 0 | docs/checks/clean-checkout.log
 全局 | 仓库匿名可读（首页 HTTP 状态） | 200 | 200 | docs/checks/anonymous-readability.log
-全局 | 仓库匿名可读（codeload tarball 字节） | 大于 0 | 45009 | docs/checks/anonymous-readability.log
+全局 | 仓库匿名可读（codeload tarball 字节） | 大于 0 | 46551 | docs/checks/anonymous-readability.log
 全局 | 远端 main 与本地 HEAD 一致 | 一致 | 一致 | docs/checks/anonymous-readability.log

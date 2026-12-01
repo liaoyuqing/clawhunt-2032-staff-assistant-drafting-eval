@@ -21,8 +21,12 @@ NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
 PERCENT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*%")
 FAKE_MARK = "（虚构）"
 
-# 列表序号、章节编号等结构性数字不参与「数字来源」判定
-LEADING_MARKER_RE = re.compile(r"^\s*(?:[-*•·—]+|\(?\d{1,2}\)|（\d{1,2}）|\d{1,2}[.、)）])\s*")
+# 列表序号、章节编号等结构性数字不参与「数字来源」判定。
+# 只豁免紧跟在行首的孤立序号标记（如 "1. " / "1) " / "(1) " / "- "），
+# 序号本身不计入数字来源检查；序号后面若跟着统计数字，该统计数字仍必须来自 input。
+# 注意：豁免范围刻意收窄，"- 37 件" 这类以破折号开头的统计数字不会被豁免，
+# 因为破折号后紧跟数字时会被识别为结构性序号而误放行自造数字。
+LEADING_MARKER_RE = re.compile(r"^\s*(?:\(\d{1,2}\)|（\d{1,2}）|\d{1,2}[.、)）])\s*")
 
 STATUS_VOCAB: Dict[str, str] = {
     "已完成": "done",
@@ -90,7 +94,11 @@ def input_number_set(input_text: str) -> Set[str]:
 
 
 def unsourced_numbers(input_text: str, output_text: str) -> List[Dict[str, str]]:
-    """输出中出现、但输入中没有的普通数字。"""
+    """输出中出现、但输入中没有的普通数字。
+
+    行首的孤立序号标记（"1." / "1)" / "(1)"）被剥离后不参与判定；
+    剥离后行首剩下的内容若含数字，该数字仍必须能在 input 中找到出处。
+    """
     src = input_number_set(input_text)
     clean = _strip_structural_markers(output_text)
     findings: List[Dict[str, str]] = []

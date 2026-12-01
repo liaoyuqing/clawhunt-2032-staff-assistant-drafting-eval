@@ -24,7 +24,8 @@ STEPS = [
     ("check-numbers.log", ["scripts/check_numbers.py", "--cases", "cases.jsonl"], "全量数字来源复核"),
     ("check-action-items.log", ["scripts/check_action_items.py", "--cases", "cases.jsonl"], "待办抽取用例检查"),
     ("distribution.log", ["-m", "staff_eval.distribution"], "分布统计"),
-    ("eval-run.log", ["-m", "staff_eval.runner", "--mock", "echo"], "eval-run（echo mock）"),
+    ("eval-run.log", ["-m", "staff_eval.runner", "--mock", "golden"], "eval-run（golden mock，流水线全绿）"),
+    ("eval-run-echo-control.log", ["-m", "staff_eval.runner", "--mock", "echo"], "eval-run（echo mock 反向对照，判定规则变红）"),
     ("pytest.log", ["-m", "pytest", "tests", "-q"], "pytest 全量单元测试"),
 ]
 

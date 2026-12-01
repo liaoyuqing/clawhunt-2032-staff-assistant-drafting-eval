@@ -151,23 +151,31 @@ python -m pytest tests/test_check_action_items.py -q
 
 **做法**
 
-- `python -m staff_eval.runner --mock echo` 执行全量 30 条：调用 mock 取得「模型输出」，用同一套确定性规则判定，汇总为报告。
-- mock 接口与真实模型一致：`mock(prompt, case) -> str`。内置三种：`echo`（原样回吐 input）、`fixed`（回吐固定串）、`rewrite`（拼接 input 首行）。接真实模型时只需替换这一个函数。
+- `python -m staff_eval.runner --mock echo` 执行全量 30 条：调用 mock 取得「模型输出」，用同一套确定性规则判定，汇总为报告。该命令跑通即为验收点。
+- mock 接口与真实模型一致：`mock(prompt, case) -> str`。内置四种：
+  - `golden` —— 回放用例参考输出（oracle），评测流水线对它必须**全绿**，用来证明流水线实现没有恒失败缺陷；这是默认 mock。
+  - `echo` —— 原样回吐 input，会把已取消事项一并回吐，待办类用例因此判 FAIL，是证明判定规则会变红的**反向对照**。
+  - `fixed` —— 回吐固定串，不含任何统计数字，数值类判定变红。
+  - `rewrite` —— 拼接 input 首行，输出不完整，判定变红。
+- 接真实模型时只需替换这一个 mock 函数，其余判定与报告逻辑不变。
 - 报告输出两份：控制台逐条判定表，以及 JSON 报告 `docs/checks/eval-run-report.json`（含每条用例的判定、问题数与问题明细）。
 - 报告首行与 JSON 的 `note` 字段都写明：**mock 模式下判定结果不代表模型能力**，仅用于验证评测流水线与判定规则可跑通。
 
 **边界**
 
-- echo mock 会把已取消事项原样回吐，因此 8 条待办用例在 echo mock 下判 FAIL（22 通过 / 8 失败）。这是预期结果，用来证明判定规则会变红，不是恒过。
+- golden mock 全绿只证明**流水线与判定规则实现正确**（参考输出能被正确判为合格），不代表任何真实模型能力；echo / fixed / rewrite 三个 mock 判红，同样只证明规则会变红。
 - 报告不含任何真实模型能力结论；真实模型接入后需重跑并另行解读。
 
 **判据命令与证据**
 
-`
-python -m staff_eval.runner --mock echo
-`
+```
+python -m staff_eval.runner --mock golden   # 流水线全绿：30/30 通过
+python -m staff_eval.runner --mock echo     # 反向对照：8 条待办用例判 FAIL
+```
 
-证据文件：`docs/checks/eval-run.log`、`docs/checks/eval-run-report.json`
+证据文件：`docs/checks/eval-run.log`（golden）、`docs/checks/eval-run-echo-control.log`（echo 反向对照）、`docs/checks/eval-run-report.json`
+
+---
 
 ---
 
@@ -197,7 +205,8 @@ python -m staff_eval.runner --mock echo
 | `check-numbers.log` | 全量 30 条参考输出的数字来源复核 |
 | `check-action-items.log` | 8 条待办抽取用例检查 |
 | `distribution.log` | 分布统计生成输出 |
-| `eval-run.log` | eval-run 控制台报告（echo mock） |
+| `eval-run.log` | eval-run 控制台报告（golden mock，流水线全绿） |
+| `eval-run-echo-control.log` | eval-run 控制台报告（echo mock 反向对照，判定规则变红） |
 | `eval-run-report.json` | eval-run JSON 报告 |
 | `pytest.log` | pytest 全量输出 |
 | `ac-states.log` | 逐条 AC 的状态、期望值、实测值、证据文件对照表 |
@@ -212,7 +221,7 @@ python -m staff_eval.runner --mock echo
 2. 人名与真实企业名检测基于正则与内置黑名单，是启发式检查，不等于完备的敏感信息识别系统。
 3. 数字来源检查只回答「这个数字有没有出处」，不回答「这个数字算得对不对」；输入给错时脚本不报警。
 4. 聊天记录状态词表是固定集合，超出词表的完成/取消措辞不会被解析成任务行。
-5. mock 模式下的通过率不代表任何模型能力，报告中已如实标注。
+5. mock 模式下的通过率不代表任何模型能力（golden 全绿只说明流水线实现正确），报告中已如实标注。
 6. 本套件不含业务系统对接点；按需求「无依赖」，所有数据自包含在 `cases.jsonl` 中。
 
 ## 八、数据与保密

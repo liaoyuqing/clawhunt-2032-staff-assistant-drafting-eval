@@ -128,6 +128,32 @@ def test_thousand_separator_is_normalized():
     assert result["passed"] is True
 
 
+def test_dash_prefixed_number_is_not_exempt():
+    """以破折号开头的统计数字不是结构性序号，必须仍然要求有出处。
+
+    这是对结构性豁免范围的收窄回归：豁免只针对行首孤立的序号标记。
+    """
+    result = check_pair("新增工单 37 件", "- 合计处理量 53 件")
+    assert result["passed"] is False
+    values = {f["value"].replace("%", "") for f in result["findings"]}
+    assert "53" in values
+
+
+def test_bare_line_index_is_exempt_but_following_number_is_not():
+    """行首孤立序号被豁免，序号后面的统计数字仍必须有出处。"""
+    ok = check_pair("新增工单 37 件", "1. 新增工单 37 件")
+    assert ok["passed"] is True
+    bad = check_pair("新增工单 37 件", "1. 合计处理量 53 件")
+    assert bad["passed"] is False
+    values = {f["value"].replace("%", "") for f in bad["findings"]}
+    assert "53" in values
+
+
+def test_parenthesised_index_is_exempt():
+    ok = check_pair("新增工单 37 件", "(1) 新增工单 37 件")
+    assert ok["passed"] is True
+
+
 def test_list_index_numbers_are_structural():
     """列表序号属于结构性数字，不应被判为无来源。"""
     result = check_pair("新增工单 37 件", "1. 新增工单 37 件\n2. 其他说明")

@@ -26,6 +26,16 @@ from . import cases as cases_mod
 from . import checks
 
 
+MOCK_NOTE = {
+    "golden": "golden mock 回放参考输出，评测流水线必须全绿；该结果用于验证流水线实现正确，不代表任何真实模型能力。",
+    "echo": "echo mock 原样回吐 input，会把已取消事项一并回吐，待办类用例因此判 FAIL；"
+            "这是证明判定规则会变红的反向对照，该结果不代表模型能力。",
+    "fixed": "fixed mock 回吐固定字符串，不含任何统计数字，数值类判定会变红；"
+             "该结果不代表模型能力。",
+    "rewrite": "rewrite mock 只回吐 input 首行，输出不完整，判定会变红；该结果不代表模型能力。",
+}
+
+
 def mock_echo(prompt: str, case: Dict[str, Any]) -> str:
     """原样回吐 input。"""
     return str(case.get("input", ""))
@@ -43,10 +53,20 @@ def mock_rewrite(prompt: str, case: Dict[str, Any]) -> str:
     return "草稿：" + head
 
 
+def mock_golden(prompt: str, case: Dict[str, Any]) -> str:
+    """回放用例的参考输出（oracle）。
+
+    这是被测对象「完全正确」时的表现：评测流水线对它必须全绿，
+    用来证明流水线本身没有恒失败的实现缺陷。
+    """
+    return str(case.get("expected_output", ""))
+
+
 MOCKS: Dict[str, Callable[[str, Dict[str, Any]], str]] = {
     "echo": mock_echo,
     "fixed": mock_fixed,
     "rewrite": mock_rewrite,
+    "golden": mock_golden,
 }
 
 
@@ -72,7 +92,7 @@ def judge_case(case: Dict[str, Any], output: str) -> Dict[str, Any]:
     }
 
 
-def run_suite(mock_name: str = "echo", cases: List[Dict[str, Any]] = None) -> Dict[str, Any]:
+def run_suite(mock_name: str = "golden", cases: List[Dict[str, Any]] = None) -> Dict[str, Any]:
     if mock_name not in MOCKS:
         raise ValueError("未知 mock: %s（可选 %s）" % (mock_name, ", ".join(sorted(MOCKS))))
     mock = MOCKS[mock_name]
@@ -95,7 +115,7 @@ def run_suite(mock_name: str = "echo", cases: List[Dict[str, Any]] = None) -> Di
         "passed": passed,
         "failed": failed,
         "pass_rate": round(passed / len(results), 4) if results else 0.0,
-        "note": "mock 模式下判定结果不代表模型能力，仅用于验证评测流水线与判定规则可跑通。",
+        "note": MOCK_NOTE.get(mock_name, "mock 模式下判定结果不代表模型能力，仅用于验证评测流水线与判定规则可跑通。"),
         "results": results,
     }
 
@@ -137,7 +157,7 @@ def render_text_report(report: Dict[str, Any]) -> str:
 
 
 def main(argv: List[str]) -> int:
-    mock_name = "echo"
+    mock_name = "golden"
     out_path = os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
         "docs",

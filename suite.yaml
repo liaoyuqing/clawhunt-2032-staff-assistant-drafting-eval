@@ -96,5 +96,6 @@ commands:
   numbers_selftest: python scripts/check_numbers.py --selftest
   action_items: python scripts/check_action_items.py --cases cases.jsonl
   distribution: python -m staff_eval.distribution
-  run_mock: python -m staff_eval.runner --mock echo
+  run_mock: python -m staff_eval.runner --mock golden
+  run_mock_echo_control: python -m staff_eval.runner --mock echo
   tests: python -m pytest tests -q
